@@ -56,7 +56,7 @@ var DEPLOY = 'AKfycbzd8xnvJwi8B8gH1mS5ikREXgmgdHfvoMuaYvDSzPSqcT_PJ3nqPxHZdVLdv6
 
   var f = document.createElement('iframe'); f.title = 'أبو بكر الصدّيق'; f.allow = 'clipboard-write; web-share; fullscreen';
   var s = out.toString(); f.src = 'https://script.google.com/macros/s/' + DEPLOY + '/exec' + (s ? '?' + s : '');
-  f.onload = function(){ setTimeout(hide, 1800); }; document.body.appendChild(f);
+  f.onload = function(){ setTimeout(hide, 12000); }; document.body.appendChild(f);
   function hide(){ $('splash').className = 'gone'; }
 
   /* التثبيت */
