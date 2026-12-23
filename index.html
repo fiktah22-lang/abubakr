@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17393f">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>أبو بكر الصدّيق — حلقات التحفيظ</title>
+<meta property="og:title" content="أبو بكر الصدّيق — حلقات التحفيظ">
+<meta property="og:image" content="https://fiktah22-lang.github.io/abubakr/icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أبو بكر الصدّيق">
+<style>
+  html,body{margin:0;height:100%;background:#102f36;overflow:hidden;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#102f36}
+  #splash{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 40%,#2d626a 0%,#1f4a52 48%,#102f36 100%);z-index:5;transition:opacity .35s}
+  #splash img{width:132px;border-radius:30px;box-shadow:0 12px 34px rgba(0,0,0,.35);animation:br 1.8s ease-in-out infinite}
+  #splash p{position:absolute;bottom:12vh;left:0;right:0;text-align:center;color:#e6c98f;margin:0;font-size:17px}
+  #splash.gone{opacity:0;pointer-events:none}
+  @keyframes br{50%{transform:scale(.95)}}
+  @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+  #inst{position:fixed;inset:0;z-index:9;background:rgba(10,34,40,.55);display:none;place-items:end center;padding:14px}
+  #inst.on{display:grid}
+  #inst div{background:#fff;color:#17343b;border-radius:20px;border-top:4px solid #cfa256;padding:20px 22px;width:min(420px,100%);box-sizing:border-box;line-height:1.9;font-size:16px}
+  #inst b{font-size:18px} #inst ol{margin:8px 0 14px;padding-inline-start:22px}
+  #inst button{font:inherit;font-weight:700;border:0;border-radius:13px;padding:11px 24px;background:#cfa256;color:#17292c;cursor:pointer} #inst button.g{background:#eaf1f0;margin-inline-start:8px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-512.png" alt="أبو بكر الصدّيق"><p>جارٍ فتح الموقع…</p></div>
+<div id="inst" role="dialog" aria-label="تثبيت الموقع"><div><b>ضع الموقع على شاشة جوالك</b><ol id="steps"></ol><button id="ok">تثبيت</button><button id="no" class="g">لاحقاً</button></div></div>
+<script>
+/* رقم نشر الموقع على Google. إن أُنشئ للموقع نشر جديد برابط آخر فضع رقمه هنا */
+var DEPLOY = 'AKfycbzd8xnvJwi8B8gH1mS5ikREXgmgdHfvoMuaYvDSzPSqcT_PJ3nqPxHZdVLdv65V5kRegA';
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  // على iPhone يُحفظ الرابط بمعاملاته في الشاشة الرئيسية، فلا يُربط ملف التثبيت
+  if (!ios) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); }
+
+  /* ما يُمرَّر إلى الموقع: u رمز المشرف، n وk بطاقة الطالب، p=s صفحة دخول الطلاب */
+  var KEY = 'abubakr_open', q = new URLSearchParams(location.search), out = new URLSearchParams();
+  ['u','n','k','p'].forEach(function(x){ var v = q.get(x); if (v && /^[A-Za-z0-9_-]{1,80}$/.test(v)) out.set(x, v); });
+  var own = out.get('u') || (out.get('n') && out.get('k'));
+  function load(){ try { var s = localStorage.getItem(KEY); if (s) return s; } catch(e){} var m = document.cookie.match(/(?:^|; )abubakr_open=([^;]+)/); return m ? decodeURIComponent(m[1]) : ''; }
+  function store(s){ try { localStorage.setItem(KEY, s); } catch(e){} document.cookie = KEY + '=' + encodeURIComponent(s) + ';max-age=31536000;path=/abubakr/;secure;samesite=strict'; }
+  if (own) store(out.toString());
+  // التطبيق المثبَّت يفتح آخر رابط خاص. أما المتصفح فلا، حتى لا يفتح جهازٌ مشترك حساب غير صاحبه
+  else if (app && !out.get('p')) out = new URLSearchParams(load());
+  if (own && !ios) history.replaceState(null, '', location.pathname);      // لا يبقى الرمز في شريط العنوان
+
+  var f = document.createElement('iframe'); f.title = 'أبو بكر الصدّيق'; f.allow = 'clipboard-write; web-share; fullscreen';
+  var s = out.toString(); f.src = 'https://script.google.com/macros/s/' + DEPLOY + '/exec' + (s ? '?' + s : '');
+  f.onload = function(){ setTimeout(hide, 1800); }; document.body.appendChild(f);
+  function hide(){ $('splash').className = 'gone'; }
+
+  /* التثبيت */
+  var ask = null;
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); ask = e; });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+  function install(){
+    if (app) return;
+    if (ask) { ask.prompt(); ask.userChoice.finally(function(){ ask = null; }); $('inst').className = ''; return; }
+    $('steps').innerHTML = (ios ? ['اضغط زر المشاركة في متصفح Safari.','اختر «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة».'] : ['افتح قائمة المتصفح ⋮','اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','اضغط «تثبيت».']).map(function(t){ return '<li>' + t + '</li>'; }).join('');
+    $('ok').style.display = 'none'; $('no').textContent = 'تم'; $('inst').className = 'on';
+  }
+  $('ok').onclick = install; $('no').onclick = function(){ $('inst').className = ''; };
+  if (q.get('i') === '1') { if (ios) install(); else setTimeout(function(){ if (app) return; if (ask) { $('steps').innerHTML = '<li>اضغط «تثبيت» ليصير الموقع بين تطبيقات جهازك.</li>'; $('inst').className = 'on'; } else install(); }, 2500); }
+
+  /* الرسائل لا تُقبل إلا من إطار الموقع نفسه */
+  function mine(w){ for (var i = 0; w && i < 6; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; }
+  window.addEventListener('message', function(e){
+    if (!mine(e.source) || !/^https:\/\/[a-z0-9-]+(\.|-)script\.googleusercontent\.com$/.test(e.origin)) return;
+    var m = e.data; if (!m || !m.abubakr) return;
+    if (m.abubakr === 'hello') { e.source.postMessage({abubakr:'wrap', installed: app}, e.origin); hide(); }
+    else if (m.abubakr === 'install') install();
+  });
+})();
+</script>
+</body>
+</html>
